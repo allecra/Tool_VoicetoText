@@ -1,0 +1,19 @@
+{
+  "name": "Nói thành chữ",
+  "short_name": "Nói thành chữ",
+  "description": "Nói tiếng Việt, chữ hiện ngay. Ghi chữ cuộc họp và xuất file Word.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7e4df",
+  "theme_color": "#c8371e",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ghi chữ cuộc họp", "url": "hop.html", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

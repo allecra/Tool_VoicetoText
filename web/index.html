@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nói thành chữ</title>
+<meta name="description" content="Bấm nút micro, nói tiếng Việt, chữ hiện ngay. Sửa, sao chép hoặc tải về .txt. Có lịch sử lưu trong trình duyệt.">
+<meta name="theme-color" content="#c8371e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Nói thành chữ</h1>
+      <p class="sub">Bấm nút đỏ, nói, chữ hiện ngay. Sửa được, sao chép được.</p>
+    </div>
+    <div class="head-r">
+      <a class="b link web-only" href="hop.html">Ghi chữ cuộc họp</a>
+      <label class="sel" for="lang">Ngôn ngữ
+        <select id="lang">
+          <option value="vi">Tiếng Việt</option>
+          <option value="en">Tiếng Anh</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="stage" aria-label="Ghi âm và văn bản">
+      <div class="mic-row">
+        <button id="mic" type="button" data-s="idle" aria-pressed="false" aria-label="Bấm để nói">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/><path d="M8 22h8"/></svg>
+        </button>
+        <div class="state">
+          <div id="stateTxt">Bấm để nói</div>
+          <p id="status" role="status">Lần đầu, máy sẽ hỏi cho dùng micro: chọn Cho phép.</p>
+        </div>
+      </div>
+      <div class="box">
+        <label for="txt" class="note">Chữ của bạn (gõ hoặc sửa thoải mái)</label>
+        <textarea id="txt" spellcheck="false" placeholder="Chữ sẽ hiện ở đây khi bạn nói…"></textarea>
+      </div>
+      <p id="live" aria-live="polite"></p>
+      <div class="bar">
+        <button class="b p" id="copy" type="button">Sao chép</button>
+        <button class="b" id="dl" type="button">Tải về .txt</button>
+        <button class="b" id="docx" type="button">Xuất Word</button>
+        <button class="b" id="newb" type="button">Bài mới</button>
+        <button class="b" id="clear" type="button">Xoá chữ</button>
+        <span class="count" id="count">0 chữ</span>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Bài đã nói</h2>
+        <ul id="hist"></ul>
+        <p class="empty" id="histEmpty">Chưa có bài nào. Các bài bạn nói sẽ được giữ ở đây, chỉ trên máy này.</p>
+      </div>
+      <div class="card tips web-only">
+        <h2>Dùng như app</h2>
+        <p><strong>Máy tính:</strong> mở trang này trong Chrome hoặc Edge, bấm biểu tượng cài đặt ở cuối thanh địa chỉ (hoặc menu ⋮ › Cài đặt trang này như ứng dụng).</p>
+        <p><strong>Android:</strong> mở trong Chrome, menu ⋮ › Thêm vào màn hình chính. Hoặc cài file .apk.</p>
+        <p><strong>iPhone:</strong> mở trong Safari, nút Chia sẻ › Thêm vào MH chính. Nếu nút đỏ không nghe được, bấm vào ô chữ rồi dùng nút micro trên bàn phím.</p>
+        <p class="note">Cần có mạng khi nói. Phím tắt trên máy tính: Ctrl + M (Mac: ⌘ + M) để bật hoặc tắt.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

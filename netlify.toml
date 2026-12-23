@@ -1,0 +1,4 @@
+# Netlify: không cần lệnh build, chỉ đăng thư mục web/
+[build]
+  publish = "web"
+  command = ""

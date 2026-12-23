@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi chữ cuộc họp</title>
+<link rel="stylesheet" href="lib/app.css">
+<style>
+main{padding:14px 12px 32px}
+h1{font-size:24px}
+.stage{padding:14px;gap:12px}
+#log{max-height:none}
+#log li{font-size:15px}
+.card{padding:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ghi chữ cuộc họp</h1>
+  <p class="sub">Mở tab cuộc họp (Meet, Zoom web, Teams web), rồi bấm Bắt đầu.</p>
+
+  <section class="stage" style="margin-top:12px">
+    <div class="fields">
+      <label>Tên cuộc họp
+        <input type="text" id="title" placeholder="Ví dụ: Họp giao ban">
+      </label>
+      <label class="chk"><input type="checkbox" id="useMic" checked> Ghi cả giọng tôi qua micro</label>
+      <p class="note" id="micNote" hidden>Micro chưa được cấp quyền. <button class="b" id="grant" type="button">Cấp quyền micro</button></p>
+    </div>
+    <div class="bar">
+      <button class="b red" id="start" type="button">Bắt đầu ghi tab này</button>
+      <button class="b" id="stop" type="button" disabled>Dừng</button>
+      <span class="pill" id="pill">Chưa ghi</span>
+    </div>
+    <div class="fields" id="meters" hidden>
+      <label>Âm thanh cuộc họp <span class="meter"><i id="lvMeeting"></i></span></label>
+      <label id="lvMicRow">Micro của bạn <span class="meter"><i id="lvMic"></i></span></label>
+    </div>
+    <p id="status" role="status"></p>
+    <ol id="log" aria-live="polite"></ol>
+    <p class="empty" id="logEmpty">Chữ của cuộc họp sẽ hiện ở đây, mỗi đoạn kèm giờ.</p>
+    <div class="bar">
+      <button class="b p" id="docx" type="button">Xuất Word</button>
+      <button class="b" id="copy" type="button">Sao chép</button>
+      <button class="b" id="dl" type="button">Tải .txt</button>
+      <button class="b" id="clear" type="button">Cuộc họp mới</button>
+    </div>
+    <span class="note" id="count">0 đoạn</span>
+  </section>
+
+  <details class="card" id="settingsCard" style="margin-top:14px">
+    <summary><strong>Cài đặt chuyển giọng nói</strong></summary>
+    <div class="fields" style="margin-top:10px">
+      <label>Dịch vụ <select id="provider"></select></label>
+      <label id="endpointRow" hidden>Địa chỉ máy chủ <input type="text" id="endpoint" placeholder="https://.../v1/audio/transcriptions"></label>
+      <label>Khoá API của bạn <input type="password" id="key" autocomplete="off" placeholder="Dán khoá vào đây"></label>
+      <p class="note" id="keyHelp"></p>
+      <label>Mô hình <select id="model"></select></label>
+      <label>Ngôn ngữ nói
+        <select id="language"><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option><option value="auto">Tự nhận</option></select>
+      </label>
+      <label>Độ dài tối đa mỗi đoạn (giây) <input type="number" id="maxSec" min="6" max="30" step="1" value="15"></label>
+      <p class="note">Khoá lưu trong tiện ích trên máy này và chỉ gửi tới dịch vụ bạn chọn. Âm thanh cuộc họp được gửi tới dịch vụ đó để chuyển thành chữ.</p>
+    </div>
+  </details>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="lib/docx.js"></script>
+<script src="lib/meeting-core.js"></script>
+<script src="sidepanel.js"></script>
+</body>
+</html>

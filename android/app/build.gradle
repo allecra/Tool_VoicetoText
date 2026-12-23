@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.noithanhchu.app'
+    compileSdk 35
+
+    defaultConfig {
+        // Đổi applicationId thành tên riêng của bạn trước khi phát hành, ví dụ com.tenmiencuaban.noithanhchu
+        applicationId 'com.noithanhchu.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // Ký bản phát hành nếu có khoá (đặt qua biến môi trường hoặc GitHub Secrets). Không có thì chỉ tạo bản debug.
+    def ks = System.getenv('ANDROID_KEYSTORE_FILE')
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    // Lấy thẳng giao diện web trong thư mục web/ của kho code, để app và trang web luôn giống nhau.
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../web']
+        }
+    }
+    androidResources {
+        ignoreAssetsPattern '!sw.js:!404.html:!CNAME:!_headers:!_redirects:!.*'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Nói thành chữ – Ghi chữ cuộc họp",
+  "short_name": "Nói thành chữ",
+  "version": "1.0.0",
+  "description": "Ghi lời nói trong Google Meet, Zoom, Teams bản web thành chữ có giờ, xuất file Word nhật ký cuộc họp.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "Mở bảng ghi chữ cuộc họp", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" } },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["tabCapture", "sidePanel", "storage", "activeTab"],
+  "host_permissions": ["https://api.groq.com/*", "https://api.openai.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*"],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Mở bảng ghi chữ cuộc họp" }
+  },
+  "minimum_chrome_version": "116"
+}

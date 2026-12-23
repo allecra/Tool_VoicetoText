@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghi chữ cuộc họp · Nói thành chữ</title>
+<meta name="description" content="Ghi lại lời nói trong cuộc họp Google Meet, Zoom, Teams thành chữ có giờ, xuất file Word nhật ký cuộc họp.">
+<meta name="theme-color" content="#c8371e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Ghi chữ cuộc họp</h1>
+      <p class="sub">Nghe âm thanh cuộc họp và giọng bạn, ghi thành chữ có giờ, xuất file Word.</p>
+    </div>
+    <div class="head-r"><a class="b link" href="index.html">← Nói thành chữ</a></div>
+  </header>
+
+  <div class="grid">
+    <section class="stage" aria-label="Ghi cuộc họp">
+      <div class="fields">
+        <label>Tên cuộc họp (sẽ in ở đầu file Word)
+          <input type="text" id="title" placeholder="Ví dụ: Họp giao ban sáng thứ Hai">
+        </label>
+        <label>Nghe từ đâu
+          <select id="source">
+            <option value="tab">Một tab trình duyệt (Google Meet, Zoom hoặc Teams bản web)</option>
+            <option value="screen">Cả màn hình kèm âm thanh máy (Zoom, Teams bản cài trên Windows)</option>
+            <option value="mic">Chỉ micro (họp trực tiếp, ghi âm phòng họp)</option>
+          </select>
+        </label>
+        <p class="note" id="sourceHint"></p>
+        <label class="chk" id="micRow"><input type="checkbox" id="useMic" checked> Ghi cả giọng tôi qua micro (nên đeo tai nghe để tránh ghi trùng)</label>
+      </div>
+
+      <div class="bar">
+        <button class="b red" id="start" type="button">Bắt đầu ghi</button>
+        <button class="b" id="stop" type="button" disabled>Dừng</button>
+        <span class="pill" id="pill">Chưa ghi</span>
+      </div>
+      <div class="fields" id="meters" hidden>
+        <label>Âm thanh cuộc họp <span class="meter"><i id="lvMeeting"></i></span></label>
+        <label id="lvMicRow">Micro của bạn <span class="meter"><i id="lvMic"></i></span></label>
+      </div>
+      <p id="status" role="status">Mở phần Cài đặt bên phải và dán khoá API trước khi bắt đầu.</p>
+
+      <ol id="log" aria-live="polite"></ol>
+      <p class="empty" id="logEmpty">Chữ của cuộc họp sẽ hiện ở đây, mỗi đoạn kèm giờ.</p>
+
+      <div class="bar">
+        <button class="b p" id="docx" type="button">Xuất Word (nhật ký)</button>
+        <button class="b" id="copy" type="button">Sao chép</button>
+        <button class="b" id="dl" type="button">Tải .txt</button>
+        <button class="b" id="clear" type="button">Bắt đầu cuộc họp mới</button>
+        <span class="count" id="count">0 đoạn</span>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card">
+        <h2>Cài đặt chuyển giọng nói</h2>
+        <div class="fields">
+          <label>Dịch vụ
+            <select id="provider"></select>
+          </label>
+          <label id="endpointRow" hidden>Địa chỉ máy chủ
+            <input type="text" id="endpoint" placeholder="https://may-chu-cua-ban/v1/audio/transcriptions">
+          </label>
+          <label>Khoá API của bạn
+            <input type="password" id="key" autocomplete="off" placeholder="Dán khoá vào đây">
+          </label>
+          <p class="note" id="keyHelp"></p>
+          <label>Mô hình
+            <select id="model"></select>
+          </label>
+          <label>Ngôn ngữ nói
+            <select id="language">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">Tiếng Anh</option>
+              <option value="auto">Tự nhận (cuộc họp nói lẫn nhiều thứ tiếng)</option>
+            </select>
+          </label>
+          <label>Độ dài tối đa mỗi đoạn (giây)
+            <input type="number" id="maxSec" min="6" max="30" step="1" value="15">
+          </label>
+          <label class="chk"><input type="checkbox" id="remember" checked> Nhớ khoá trên máy này</label>
+          <p class="note">Khoá chỉ lưu trong trình duyệt của bạn và chỉ gửi tới dịch vụ bạn chọn. Âm thanh cuộc họp được gửi tới dịch vụ đó để chuyển thành chữ.</p>
+        </div>
+      </div>
+      <div class="card tips">
+        <h2>Mẹo</h2>
+        <details><summary>Google Meet, Zoom, Teams trên trình duyệt</summary>
+          <p>Chọn “Một tab trình duyệt”, bấm Bắt đầu, chọn đúng tab cuộc họp và bật ô <strong>Chia sẻ âm thanh của tab</strong>. Muốn bấm một lần là ghi, cài bản tiện ích Chrome trong thư mục <code>extension</code>.</p>
+        </details>
+        <details><summary>Zoom, Teams bản cài trên máy</summary>
+          <p><strong>Windows:</strong> chọn “Cả màn hình kèm âm thanh máy”, chọn màn hình và bật <strong>Chia sẻ âm thanh hệ thống</strong>. Trang sẽ nghe mọi âm thanh máy đang phát.</p>
+          <p><strong>Mac:</strong> Chrome thường chỉ cho lấy âm thanh của tab. Cách dễ nhất là mở cuộc họp bằng trình duyệt (Zoom: “Tham gia từ trình duyệt”, Teams: teams.microsoft.com) rồi chọn “Một tab trình duyệt”. Hoặc dùng phụ đề có sẵn của Zoom, Teams.</p>
+        </details>
+        <details><summary>Không có khoá API?</summary>
+          <p>Groq có gói miễn phí (giới hạn số phút mỗi giờ, mỗi ngày). Tạo tài khoản và khoá tại trang của Groq, rồi dán vào ô bên trên. Không có khoá vẫn dùng được trang chính “Nói thành chữ” để đọc chính tả qua micro.</p>
+        </details>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/common.js"></script>
+<script src="js/docx.js"></script>
+<script src="js/meeting-core.js"></script>
+<script src="js/hop.js"></script>
+</body>
+</html>

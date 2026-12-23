@@ -1,0 +1,65 @@
+# Tự tạo file .apk (Android) và file .zip của tiện ích Chrome mỗi khi bạn đẩy code lên nhánh main.
+# Tải về ở tab Actions › lần chạy mới nhất › mục Artifacts.
+# Đẩy một tag dạng v1.0.0 thì file còn được gắn vào mục Releases của kho.
+name: Tạo APK và tiện ích
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Tạo APK bản thử (debug)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../noi-thanh-chu-debug.apk
+
+      # Chỉ chạy khi bạn đã thêm khoá ký vào Settings › Secrets and variables › Actions (xem docs/ANDROID.md)
+      - name: Tạo APK bản phát hành (đã ký)
+        if: env.KEYSTORE_B64 != ''
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+          ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../noi-thanh-chu.apk
+
+      - name: Đóng gói tiện ích Chrome
+        run: cd extension && zip -r ../noi-thanh-chu-extension.zip . -x '.*'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noi-thanh-chu
+          path: |
+            noi-thanh-chu*.apk
+            noi-thanh-chu-extension.zip
+
+      - name: Gắn file vào Releases (khi đẩy tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" noi-thanh-chu*.apk noi-thanh-chu-extension.zip --title "$GITHUB_REF_NAME" --generate-notes
