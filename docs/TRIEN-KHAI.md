@@ -2,11 +2,20 @@
 
 Trang web là các file tĩnh trong thư mục `web/`, không cần máy chủ, không cần lệnh build. Chọn **một** trong các cách dưới. Cách nào cũng có https miễn phí (micro chỉ chạy trên https).
 
-## Cách 1: GitHub Pages (có sẵn luồng tự đăng)
+## Cách 1: GitHub Pages, đăng thẳng từ nhánh (đơn giản nhất, kho đang dùng cách này)
+
+1. **Settings › Pages › Build and deployment › Source**: chọn **Deploy from a branch**.
+2. **Branch**: chọn `main` và thư mục `/ (root)`, bấm Save.
+3. Đợi 1–2 phút. Trang ở `https://<tên-bạn>.github.io/<tên-kho>/`, tự chuyển vào app ở `.../web/`. Trang họp ở `.../web/hop.html`.
+4. Gắn tên miền và DNS như bước 4–6 của Cách 1b bên dưới. Khi đó app ở `https://tên-miền/web/`. GitHub sẽ tự thêm file `CNAME` vào kho.
+
+File `index.html` và `.nojekyll` ở thư mục gốc là để cách này chạy được: `index.html` chuyển người dùng vào `web/`, còn `.nojekyll` bảo GitHub đăng nguyên các file, không biến README thành trang chủ.
+
+## Cách 1b: GitHub Pages bằng GitHub Actions (app nằm ngay ở địa chỉ gốc, không có /web/)
 
 1. Push code lên nhánh `main` (xem README).
 2. Trên GitHub: **Settings › Pages › Build and deployment › Source** chọn **GitHub Actions**.
-3. Vào tab **Actions**, chạy lại “Đăng trang web lên GitHub Pages” nếu nó chưa chạy. Xong sẽ có địa chỉ dạng `https://<tên-bạn>.github.io/<tên-kho>/`.
+3. Mở `.github/workflows/pages.yml`, bỏ dấu `#` ở 3 dòng `push` để luồng tự chạy mỗi lần đẩy code. Vào tab **Actions**, chạy “Đăng trang web lên GitHub Pages (cách Actions)”. Xong sẽ có địa chỉ dạng `https://<tên-bạn>.github.io/<tên-kho>/`.
 4. Gắn tên miền: **Settings › Pages › Custom domain**, gõ tên miền (ví dụ `noithanhchu.vn` hoặc `www.noithanhchu.vn`), bấm Save.
 5. Vào trang quản lý tên miền (nơi bạn mua tên miền) và thêm bản ghi DNS:
    - Tên miền gốc (`noithanhchu.vn`): 4 bản ghi **A** trỏ tới

@@ -1,11 +1,12 @@
-# Đưa thư mục web/ lên GitHub Pages mỗi khi bạn đẩy code lên nhánh main.
-# Bật một lần: Settings › Pages › Build and deployment › Source: GitHub Actions.
-name: Đăng trang web lên GitHub Pages
+# Cách đăng thứ hai (không bắt buộc): đưa riêng thư mục web/ lên GitHub Pages, để trang nằm ngay ở địa chỉ gốc.
+# Kho hiện dùng cách "Deploy from a branch" (main, thư mục gốc) nên luồng này chỉ chạy khi bạn bấm tay.
+# Muốn dùng: Settings › Pages › Source: GitHub Actions, rồi bỏ dấu # ở 3 dòng "push" bên dưới.
+name: Đăng trang web lên GitHub Pages (cách Actions)
 
 on:
-  push:
-    branches: [main]
-    paths: ['web/**', '.github/workflows/pages.yml']
+  # push:
+  #   branches: [main]
+  #   paths: ['web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

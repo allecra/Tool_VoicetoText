@@ -12,6 +12,7 @@ Công cụ chuyển giọng nói tiếng Việt thành chữ, gồm 3 phần dù
 ## Cấu trúc thư mục
 
 ```
+index.html, .nojekyll  Để GitHub Pages đăng thẳng từ nhánh main: trang gốc chuyển vào web/
 web/                 Trang web tĩnh (đây là thư mục đem đi đăng)
   index.html         Trang chính: đọc chính tả
   hop.html           Trang ghi chữ cuộc họp
@@ -36,7 +37,7 @@ netlify.toml, vercel.json   Cấu hình sẵn nếu dùng Netlify hoặc Vercel
    git remote add origin https://github.com/<tên-bạn>/<tên-kho>.git
    git push -u origin main
    ```
-2. **Đăng trang web và gắn tên miền**: xem [docs/TRIEN-KHAI.md](docs/TRIEN-KHAI.md). Cách gọn nhất là GitHub Pages: vào Settings › Pages, chọn Source là **GitHub Actions**, đợi vài phút là có trang; sau đó điền tên miền ở cùng chỗ.
+2. **Đăng trang web và gắn tên miền**: xem [docs/TRIEN-KHAI.md](docs/TRIEN-KHAI.md). Cách gọn nhất là GitHub Pages: vào Settings › Pages, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`. Trang gốc tự chuyển vào app ở `/web/`. Sau đó điền tên miền ở cùng chỗ.
 3. **Lấy file .apk**: sau khi push, vào tab **Actions** › “Tạo APK và tiện ích” › lần chạy mới nhất › tải mục **Artifacts**. Chi tiết trong [docs/ANDROID.md](docs/ANDROID.md).
 4. **Ghi chữ cuộc họp**: xem [docs/HOP-ONLINE.md](docs/HOP-ONLINE.md).
 
